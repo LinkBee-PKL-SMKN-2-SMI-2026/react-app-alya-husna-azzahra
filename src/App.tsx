@@ -1,13 +1,14 @@
-// src/App.tsx
 import EmployeeCard from "./components/EmployeeCard";
-// Simulasi data dari Backend (Dummy Data)
+
+// Data dengan 5 departemen berbeda
 const employees = [
-  { id: 1, name: "Budi Santoso", role: "Frontend Developer", isActive: true },
-  { id: 2, name: "Siti Aminah", role: "UI/UX Designer", isActive: true },
-  { id: 3, name: "Agus Pratama", role: "Backend Developer", isActive: false },
-  { id: 4, name: "Aulia Putri", role: "Marketing", isActive: false },
-  { id: 3, name: "Salsabila", role: "Maneger", isActive: true },
+  { id: 1, name: "Budi Santoso", role: "Frontend Developer", department: "IT", isActive: true },
+  { id: 2, name: "Siti Aminah", role: "UI/UX Designer", department: "HR", isActive: true },
+  { id: 3, name: "Agus Pratama", role: "Backend Developer", department: "Finance", isActive: false },
+  { id: 4, name: "Aulia Putri", role: "Backend Engineer", department: "Operations", isActive: true },
+  { id: 5, name: "Salsabila", role: "Marketing", department: "Marketing", isActive: false },
 ];
+
 export default function App() {
   return (
     <div className="min-h-screen bg-gray-50 p-8">
@@ -16,11 +17,11 @@ export default function App() {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {/* Mapping Data Array ke Komponen */}
         {employees.map((employee) => (
-
           <EmployeeCard
-            key={employee.id} // "key" wajib ada saat melakukan map di React
+            key={employee.id}
             name={employee.name}
             role={employee.role}
+            department={employee.department}
             isActive={employee.isActive}
           />
         ))}
